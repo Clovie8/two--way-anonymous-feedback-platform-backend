@@ -63,8 +63,8 @@ public class EmployeeController {
 
     @GetMapping("/by-last-name")
     public ResponseEntity<List<Employee>> findByLastName(
-            @RequestParam("name") String name) {
-        return ResponseEntity.ok(service.findByLastName(name));
+            @RequestParam("lastName") String lastName) {
+        return ResponseEntity.ok(service.findByLastName(lastName));
     }
 
 
