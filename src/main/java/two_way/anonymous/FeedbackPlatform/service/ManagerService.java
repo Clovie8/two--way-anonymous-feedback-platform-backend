@@ -124,7 +124,7 @@ public class ManagerService {
                 repository.existsByTeam_TeamNumberAndIdNot(teamNumber, managerId);
     
         if (assignedToAnotherManager) {
-            return "The team with that teamNumber is taken by another manager.";
+            return "That team is taken by another manager.";
         }
     
         Manager manager = managerResult.get();

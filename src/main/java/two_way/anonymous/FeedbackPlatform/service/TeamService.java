@@ -28,6 +28,9 @@ public class TeamService {
     }
 
     public String save(Team team) {
+        if (repository.existsByTeamNumber(team.getTeamNumber())) {
+            return "A team with that teamNumber already exists.";
+        }
         repository.save(team);
         return "Team saved successfully";
     }
@@ -36,6 +39,10 @@ public class TeamService {
         Optional<Team> result = repository.findById(id);
         if (result.isEmpty()) {
             return "The team with that id does not exist.";
+        }
+
+        if (repository.existsByTeamNumberAndIdNot(changes.getTeamNumber(), id)) {
+            return "A team with that teamNumber already exists.";
         }
 
         Team team = result.get();

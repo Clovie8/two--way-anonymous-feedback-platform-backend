@@ -96,7 +96,7 @@ public class ManagerController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(message);
         }
     
-        if (message.equals("The team with that teamNumber is taken by another manager.")) {
+        if (message.equals("That team is taken by another manager.")) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(message);
         }
     

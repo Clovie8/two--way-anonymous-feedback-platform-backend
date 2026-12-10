@@ -43,7 +43,7 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "http://localhost:8000/api/employees/by-last-name?name=dukundimana",
+          "raw": "http://localhost:8000/api/employees/by-last-name?lastName=dukundimana",
           "protocol": "http",
           "host": [
             "localhost"
@@ -56,7 +56,7 @@
           ],
           "query": [
             {
-              "key": "name",
+              "key": "lastName",
               "value": "dukundimana"
             }
           ]

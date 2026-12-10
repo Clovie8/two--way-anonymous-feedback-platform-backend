@@ -21,7 +21,11 @@ public class EmployeeController {
 
     @PostMapping("/save")
     public ResponseEntity<String> save(@RequestBody Employee employee) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.save(employee));
+        String message = service.save(employee);
+        if (message.startsWith("An employee")) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(message);
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(message);
     }
 
     @GetMapping("/all")
@@ -43,6 +47,9 @@ public class EmployeeController {
         String message = service.update(id, employee);
         if (message.startsWith("The employee")) {
             return ResponseEntity.status(404).body(message);
+        }
+        if (message.startsWith("An employee")) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(message);
         }
         return ResponseEntity.ok(message);
     }

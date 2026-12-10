@@ -21,7 +21,11 @@ public class TeamController {
 
     @PostMapping("/save")
     public ResponseEntity<String> save(@RequestBody Team team) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.save(team));
+        String message = service.save(team);
+        if (message.startsWith("A team")) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(message);
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(message);
     }
 
     @GetMapping("/all")
@@ -43,6 +47,9 @@ public class TeamController {
         String message = service.update(id, team);
         if (message.startsWith("The team")) {
             return ResponseEntity.status(404).body(message);
+        }
+        if (message.startsWith("A team")) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(message);
         }
         return ResponseEntity.ok(message);
     }

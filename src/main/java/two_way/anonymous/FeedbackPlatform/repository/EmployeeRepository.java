@@ -18,4 +18,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, UUID> {
         WHERE session.manager.id = :managerId
         """)
     List<Employee> findEmployeesOfManager(@Param("managerId") UUID managerId);
+
+    boolean existsByStaffId(String staffId);
+    boolean existsByStaffIdAndIdNot(String staffId, UUID id);
 }

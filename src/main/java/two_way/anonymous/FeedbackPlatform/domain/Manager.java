@@ -22,7 +22,7 @@ public class Manager {
 
     @ManyToMany
     @JoinTable(
-        name = "manager_feedback_areas",
+        name = "manager_feedback_area",
         joinColumns = @JoinColumn(name = "manager_id"),
         inverseJoinColumns = @JoinColumn(name = "feedback_area_id")
     )

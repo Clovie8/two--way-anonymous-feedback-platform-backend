@@ -20,4 +20,7 @@ public interface TeamRepository extends JpaRepository<Team, UUID> {
     List<Team> findFreeTeams();
 
     Optional<Team> findByTeamNumber(int teamNumber);
+
+    boolean existsByTeamNumber(int teamNumber);
+    boolean existsByTeamNumberAndIdNot(int teamNumber, UUID id);
 }

@@ -32,6 +32,9 @@ public class EmployeeService {
     }
 
     public String save(Employee employee) {
+        if (repository.existsByStaffId(employee.getStaffId())) {
+            return "An employee with that staffId already exists.";
+        }
         repository.save(employee);
         return "Employee saved successfully";
     }
@@ -40,6 +43,9 @@ public class EmployeeService {
         Optional<Employee> result = repository.findById(id);
         if (result.isEmpty()) {
             return "The employee with that id does not exist.";
+        }
+        if (repository.existsByStaffIdAndIdNot(changes.getStaffId(), id)) {
+            return "An employee with that staffId already exists.";
         }
 
         Employee employee = result.get();
