@@ -11,8 +11,7 @@ import two_way.anonymous.FeedbackPlatform.domain.FeedbackArea;
 public interface FeedbackAreaRepository extends JpaRepository<FeedbackArea, UUID> {
     @Query("""
         SELECT area FROM FeedbackArea area
-        LEFT JOIN area.managers manager
-        WHERE manager.id IS NULL
+        WHERE area.managers IS EMPTY
         """)
     List<FeedbackArea> findUnusedAreas();
 }

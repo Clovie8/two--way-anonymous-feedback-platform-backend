@@ -12,6 +12,8 @@ import two_way.anonymous.FeedbackPlatform.repository.FeedbackReplyRepository;
 import two_way.anonymous.FeedbackPlatform.repository.FeedbackSessionRepository;
 import two_way.anonymous.FeedbackPlatform.repository.ManagerRepository;
 
+import java.time.LocalDate;
+
 @Service
 public class DashboardService {
     @Autowired
@@ -35,6 +37,8 @@ public class DashboardService {
         summary.put("employees", employeeRepository.count());
         summary.put("managers", managerRepository.count());
         summary.put("freeTeams", (long) teamService.getFreeTeams().size());
+        summary.put("sessionsToday",
+                feedbackSessionRepository.countBySessionDate(LocalDate.now()));
         summary.put("opened",
                 feedbackSessionRepository.countByStatus(SessionStatus.OPENED));
         summary.put("replies", feedbackReplyRepository.count());

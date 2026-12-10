@@ -53,7 +53,9 @@ public class ManagerService {
         manager.setFirstName(changes.getFirstName());
         manager.setLastName(changes.getLastName());
         manager.setEmail(changes.getEmail());
-        manager.setTeam(changes.getTeam());
+        if (changes.getTeam() != null) {
+            manager.setTeam(changes.getTeam());
+        }
         repository.save(manager);
         return "Manager updated successfully";
     }

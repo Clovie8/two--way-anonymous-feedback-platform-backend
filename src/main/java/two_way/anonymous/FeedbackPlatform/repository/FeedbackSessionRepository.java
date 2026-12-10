@@ -51,4 +51,6 @@ public interface FeedbackSessionRepository extends JpaRepository<FeedbackSession
                 @Param("date") LocalDate date);
 
         long countByStatus(SessionStatus status);
+
+        long countBySessionDate(LocalDate sessionDate);
 }
