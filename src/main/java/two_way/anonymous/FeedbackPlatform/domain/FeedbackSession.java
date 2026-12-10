@@ -17,6 +17,7 @@ public class FeedbackSession {
     private SessionStatus status;
 
     private String topic;
+    private int rating;
 
     @ManyToOne
     @JoinColumn(name = "employee_id", nullable = false)
@@ -37,6 +38,9 @@ public class FeedbackSession {
 
     public String getTopic() { return topic; }
     public void setTopic(String topic) { this.topic = topic; }
+
+    public int getRating() { return rating; }
+    public void setRating(int rating) { this.rating = rating; }
 
     public Employee getEmployee() { return employee; }
     public void setEmployee(Employee employee) { this.employee = employee; }

@@ -98,6 +98,7 @@ public class FeedbackSessionService {
         FeedbackSession session = result.get();
         session.setSessionDate(changes.getSessionDate());
         session.setTopic(changes.getTopic());
+        session.setRating(changes.getRating());
         session.setEmployee(changes.getEmployee());
         session.setManager(changes.getManager());
 
